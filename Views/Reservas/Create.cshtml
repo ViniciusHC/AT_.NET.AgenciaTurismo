@@ -1,0 +1,43 @@
+﻿@model AgenciaTurismo.Models.Reserva
+
+@{
+    ViewData["Title"] = "Nova Reserva";
+}
+
+<h1>Nova Reserva</h1>
+
+<h4>Reserva</h4>
+<hr />
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="Create">
+    <div class="col-md-4">
+        <label asp-for="ClienteId" class="control-label"></label>
+        <select asp-for="ClienteId" class="form-control" asp-items="ViewBag.ClienteId"></select>
+        <span asp-validation-for="ClienteId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="PacoteTuristicoId" class="control-label"></label>
+        <select asp-for="PacoteTuristicoId" class="form-control" asp-items="ViewBag.PacoteTuristicoId"></select>
+        <span asp-validation-for="PacoteTuristicoId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="DataReserva" class="control-label"></label>
+        <input asp-for="DataReserva" class="form-control" />
+        <span asp-validation-for="DataReserva" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
